@@ -654,6 +654,78 @@ root.querySelectorAll('.ff-phone').forEach((el,id)=>{
   returnFromTransaction()
   if(updated&&cur(from)&&!quote(cur(from),date))updateRates()
  }
+ function enableSheetSwipe(sheet){
+  const header=sheet.querySelector('.sheet-head')
+  let drag=null,settling=false
+  function begin(target,point){
+   if(settling||target.closest('input,select,textarea,[contenteditable],[data-do="close"]'))return
+   // Заголовок доступен всегда. Содержимое можно потянуть только из начала списка.
+   if(!header.contains(target)&&sheet.scrollTop>0)return
+   drag={x:point.clientX,y:point.clientY,distance:0,velocity:0,time:performance.now(),active:false}
+  }
+  function move(e,point){
+   if(!drag)return
+   const dy=point.clientY-drag.y,dx=Math.abs(point.clientX-drag.x)
+   if(!drag.active){
+    if(Math.max(dx,Math.abs(dy))<5)return
+    if(dy<=dx||(!e.cancelable&&e.type==='touchmove')){drag=null;return}
+    drag.active=true
+    sheet.classList.remove('appear')
+    sheet.classList.add('pulling')
+   }
+   if(e.cancelable)e.preventDefault()
+   const now=performance.now(),distance=Math.max(0,dy)
+   drag.velocity=(distance-drag.distance)/Math.max(8,now-drag.time)
+   drag.time=now
+   drag.distance=distance
+   sheet.style.transform='translate3d(0,'+distance+'px,0)'
+  }
+  function finish(cancelled){
+   const g=drag
+   drag=null
+   if(!g?.active)return
+   const height=sheet.offsetHeight
+   const flick=g.distance>32&&g.velocity>.65&&performance.now()-g.time<100
+   const close=!cancelled&&(g.distance>=Math.min(96,height*.25)||flick)
+   const target=close?height:0
+   settling=true
+   const done=()=>{
+    if(!sheet.isConnected)return
+    settling=false
+    sheet.classList.remove('pulling')
+    sheet.style.removeProperty('transform')
+    if(close)act('close')
+   }
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!sheet.animate){done();return}
+   const motion=sheet.animate([{transform:sheet.style.transform},{transform:'translate3d(0,'+target+'px,0)'}],
+    {duration:close?165:200,easing:'cubic-bezier(.2,.7,.25,1)'})
+   motion.finished.then(done,done)
+  }
+  sheet.addEventListener('touchstart',e=>{
+   if(e.touches.length!==1){finish(true);return}
+   begin(e.target,e.touches[0])
+  },{passive:true})
+  sheet.addEventListener('touchmove',e=>{
+   if(e.touches.length===1)move(e,e.touches[0])
+   else finish(true)
+  },{passive:false})
+  sheet.addEventListener('touchend',e=>{
+   if(drag?.active&&e.cancelable)e.preventDefault()
+   finish(false)
+  },{passive:false})
+  sheet.addEventListener('touchcancel',()=>finish(true))
+  header.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='touch'||!e.isPrimary||e.button!==0)return
+   begin(e.target,e)
+   if(drag)header.setPointerCapture(e.pointerId)
+  })
+  header.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')move(e,e)})
+  header.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')finish(false)})
+  header.addEventListener('lostpointercapture',e=>{if(e.pointerType!=='touch')finish(true)})
+  sheet.addEventListener('click',e=>{
+   if(settling||drag?.active){e.preventDefault();e.stopPropagation()}
+  },true)
+ }
  function render(){
   const day=prefs.light
   const enter=modal&&!el.querySelector('.sheet')
@@ -769,7 +841,7 @@ root.querySelectorAll('.ff-phone').forEach((el,id)=>{
     ${tagFields()}
     <div class="keys">${[1,2,3,4,5,6,7,8,9,',',0,'b'].map(n=>btn('num'+n,'',n==='b'?icon('back',24):n,n==='b'?'Стереть цифру':'')).join('')}</div>${btn('save','save','Добавить '+types[kind].toLowerCase()).replace('<button',Number(digits.replace(',','.'))>0&&(kind!==2||same(from,to))?'<button':'<button disabled')}`
    }
-   sheet=`<div class="mask">${btn('close','dismiss','','Закрыть панель')}<div class="sheet view-${modal} ${enter?"appear":""}" role="dialog" aria-modal="true" aria-label="${titles[modal]}"><div class="handle"></div><div class="line"><h3>${titles[modal]}</h3>${btn('close','round',icon('close'),'Закрыть')}</div><div class="${modal==='add'?'':'detail'}">${body}</div></div></div>`
+   sheet=`<div class="mask">${btn('close','dismiss','','Закрыть панель')}<div class="sheet view-${modal} ${enter?"appear":""}" role="dialog" aria-modal="true" aria-label="${titles[modal]}"><div class="sheet-head"><div class="handle" aria-hidden="true"></div><div class="line"><h3>${titles[modal]}</h3>${btn('close','round',icon('close'),'Закрыть')}</div></div><div class="${modal==='add'?'':'detail'}">${body}</div></div></div>`
   }
   const showMoney=v=>amount(v,analysisCurrency)
   const showSigned=v=>(v>0&&!hidden?'+':'')+showMoney(v)
@@ -792,6 +864,7 @@ root.querySelectorAll('.ff-phone').forEach((el,id)=>{
   ${parts.map((v,i)=>`<div class="metalrow">${chromeIcon(i,day,33)}<div class="identity"><span>${cats[i]}<small>${share(v,out)}</small></span><strong>${showMoney(v)}</strong></div></div>`).join('')}<div class="breakdown">${summaryLine}</div>`}</div>`
   el.innerHTML=`<div ${modal?'inert':''}>${sys.replace('9:41',pad(local.getHours())+':'+pad(local.getMinutes()))}<div class="content-scroll">${head}${notice?'<p class="hint">'+notice+'</p>':''}${analytics?statsView:!openAccounts.length?welcomePanel()+ (records.length?feed:''):hero+feed}</div>${dock}</div>${sheet}<div class="homebar"></div>`
   el.querySelector(analytics?'[data-do="stats"]':'[data-do="home"]').setAttribute('aria-current','page')
+  if(modal)enableSheetSwipe(el.querySelector('.sheet'))
 
   el.querySelectorAll('strong,.mini b,.flow-cell b').forEach(n=>{if(n.textContent.length>10)n.setAttribute('data-big','')})
   el.querySelectorAll('.balsum,.flow-cell b').forEach(n=>{
@@ -985,7 +1058,7 @@ root.querySelectorAll('.ff-phone').forEach((el,id)=>{
  }
  setInterval(tick,20000)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();updateRates()}})
- screens.push(()=>{if(!modal||modal==='wallet'||modal==='history')render()})
+ screens.push(()=>{if(!modal||(['wallet','history'].includes(modal)&&!el.querySelector('.sheet.pulling,.month-layer')))render()})
  render()
  updateRates()
 

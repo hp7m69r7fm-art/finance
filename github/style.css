@@ -308,8 +308,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #ff-sketch .ff-phone .balance-switch input:checked:before{transform:translateX(19px)}
 #ff-sketch .ff-phone .view-account .balance-switch input:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){#ff-sketch .ff-phone .balance-switch input:before{transition:none}}
-#ff-sketch .ff-phone .view-account .secondary.danger{background:transparent;color:#fb7d80}
-#ff-sketch .ff-phone[data-mode=day] .view-account .danger{color:#ba303c}
+#ff-sketch .ff-phone :is(.view-account,.view-planForm) .secondary.danger{background:transparent;color:#fb7d80}
+#ff-sketch .ff-phone[data-mode=day] :is(.view-account,.view-planForm) .danger{color:#ba303c}
 #ff-sketch .ff-phone .view-account .info{min-height:46px;font-size:14px;padding:0 var(--inset)}
 #ff-sketch .ff-phone .view-account .info b{font-size:14px}
 #ff-sketch .ff-phone .graph .dates{font-variant-numeric:tabular-nums}

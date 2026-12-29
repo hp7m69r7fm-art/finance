@@ -1,5 +1,5 @@
 const prefix='finances:'+self.registration.scope+':'
-const version=prefix+'1.1.0'
+const version=prefix+'1.1.1'
 const local=path=>new URL(path,self.registration.scope).href
 const shell=['index.html','app.js','style.css','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'].map(local)
 const fx=local('rates.json')

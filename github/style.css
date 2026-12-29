@@ -250,7 +250,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #ff-sketch .ff-phone .duo{gap:13px;margin-top:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
 #ff-sketch .ff-phone .plastic{position:relative;display:flex;width:100%;height:104px;isolation:isolate;overflow:hidden;padding:14px 15px 15px;text-align:left;justify-content:space-between;flex-direction:column;border-radius:17px;color:#fff;box-shadow:0 6px 12px -8px #0005}
 #ff-sketch .ff-phone .bk0{background:linear-gradient(125deg,#414247 0%,#1e1f23 52%,#45474d)}
-#ff-sketch .ff-phone .bk1{background:linear-gradient(125deg,#ff4a38 0%,#f11d1c 46%,#d8051b 97%)}
+#ff-sketch .ff-phone .bk1{
+ background:
+  radial-gradient(ellipse 75% 108% at 86% 50%,#ff4835 0%,#ff3020a6 35%,transparent 76%),
+  radial-gradient(ellipse 90% 90% at 12% 106%,#81021c 0%,transparent 94%),
+  linear-gradient(145deg,#e91b17 0%,#ce0715 49%,#9f021a 100%)
+}
+#ff-sketch .ff-phone .bk1:after{
+ background:linear-gradient(165deg,#fff1,transparent 42%,#51001921);
+ box-shadow:inset 0 1px 0 #ffffff42,inset 0 0 0 1px #ffffff12
+}
+#ff-sketch .ff-phone .bk1 .bank-name{opacity:1}
 #ff-sketch .ff-phone .plastic .etch,#ff-sketch .ff-phone .plastic:after{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
 #ff-sketch .ff-phone .plastic:after{content:'';border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff1f;background:linear-gradient(156deg,#fff1,transparent 42%,#0002 70%,#0001)}
 #ff-sketch .ff-phone .digits{font-size:12.5px;letter-spacing:.025em;font-weight:620;font-variant-numeric:tabular-nums}
@@ -391,13 +401,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .greet svg{color:var(--mut)}
  .welcome small{font-weight:490;font-size:13px;color:var(--mut)}
  .hero{margin-top:7px}
- .new-link,.mini-add{color:var(--brand);font-weight:630;min-height:40px;font-size:13px;gap:3px}
+ .new-link{color:var(--brand);font-weight:630;min-height:40px;font-size:13px;gap:3px}
  .hero .line{height:34px}
  .other-money{display:block;color:var(--mut);width:100%;margin-top:4px;text-align:left;font-size:14px}
  .duo{margin-top:19px}
  .forthcoming{margin:19px var(--pad) 0}
- .forthcoming .title>.pair{gap:4px}
- .mini-add{width:37px}
  .feed{margin-top:15px}
  .scheduled{display:flex;width:100%;gap:13px;min-height:64px;text-align:left}
  .datebox{display:flex;width:43px;flex-shrink:0;height:46px;align-items:center;justify-content:center;flex-direction:column;gap:0;border-radius:14px;font-size:11px;line-height:1.15;background:var(--surf);font-weight:550;color:var(--mut);box-shadow:inset 0 0 0 1px var(--edge)}

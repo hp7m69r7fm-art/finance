@@ -1,5 +1,5 @@
 const prefix='finances:'+self.registration.scope+':'
-const version=prefix+'1.0.0'
+const version=prefix+'1.0.1'
 const local=path=>new URL(path,self.registration.scope).href
 const shell=['index.html','app.js','style.css','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'].map(local)
 const fx=local('rates.json')
@@ -8,6 +8,7 @@ self.addEventListener('install',event=>{
   const cache=await caches.open(version)
   await cache.addAll(shell.map(url=>new Request(url,{cache:'reload'})))
   try{await cache.add(new Request(fx,{cache:'reload'}))}catch{}
+  await self.skipWaiting()
  })())
 })
 self.addEventListener('activate',event=>{

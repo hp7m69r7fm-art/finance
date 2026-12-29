@@ -571,10 +571,19 @@ html,body{height:100%;margin:0;overscroll-behavior:none;background:#0c0d11}
 body{overflow:hidden;display:grid;place-items:center;font-family:system-ui,sans-serif}
 main{width:100%;margin:auto}button,select{cursor:pointer}
 main>#ff-sketch .ff-stage{display:block;padding:0}
-main>#ff-sketch .ff-phone{width:100%;max-width:490px;margin:auto;height:100dvh;border:0;border-radius:0;box-shadow:none}
+main>#ff-sketch .ff-phone{
+ --dock-height:72px;
+ --dock-bottom:max(12px,env(safe-area-inset-bottom,0px));
+ width:100%;max-width:490px;margin:auto;height:100vh;height:100dvh;
+ border:0;border-radius:0;box-shadow:none
+}
+@media(max-width:520px){
+ main{position:fixed;inset:0;margin:0}
+ main>#ff-sketch .ff-phone{height:var(--standalone-height,100dvh)}
+}
 main>#ff-sketch .ff-phone .sys,main>#ff-sketch .ff-phone .homebar{display:none}
-main>#ff-sketch .ff-phone .content-scroll{top:calc(10px + env(safe-area-inset-top));bottom:calc(88px + env(safe-area-inset-bottom))}
-main>#ff-sketch .ff-phone .navdock{bottom:calc(9px + env(safe-area-inset-bottom))}
+main>#ff-sketch .ff-phone .content-scroll{top:calc(10px + env(safe-area-inset-top));bottom:calc(var(--dock-bottom) + var(--dock-height) + 8px)}
+main>#ff-sketch .ff-phone .navdock{height:var(--dock-height);bottom:var(--dock-bottom)}
 main>#ff-sketch .ff-phone .sheet{max-height:calc(100% - max(10px,env(safe-area-inset-top)));padding-bottom:calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 main>#ff-sketch .ff-phone .sheet input,main>#ff-sketch .ff-phone .sheet select{font-size:16px}
 main>#ff-sketch .ff-phone .onboarding{display:flex;align-items:center;flex-direction:column;text-align:center;padding:clamp(20px,9vh,110px) var(--pad) 18px}

@@ -532,7 +532,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  font-size:14px;font-weight:600;color:var(--brand);margin-top:4px
 }
 #ff-sketch .ff-phone .account-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
-#ff-sketch .ff-phone #overview-accounts>.walletop:last-child:nth-child(odd){grid-column:span 2}
+#ff-sketch .ff-phone .duo>.walletop.wide-account{grid-column:span 2}
+#ff-sketch .ff-phone .plastic.credit-face{
+ height:auto;min-height:150px;padding:13px 17px 14px;gap:10px;font-variant-numeric:tabular-nums
+}
+#ff-sketch .ff-phone .credit-face .line{gap:12px}
+#ff-sketch .ff-phone .credit-face .pair{min-width:0}
+#ff-sketch .ff-phone .credit-face .digits{flex:none}
+#ff-sketch .ff-phone .credit-name{font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ff-sketch .ff-phone .credit-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+#ff-sketch .ff-phone .credit-metric{display:grid;min-width:0;gap:4px;font-size:12px;font-weight:520}
+#ff-sketch .ff-phone .credit-metric.remaining{text-align:right}
+#ff-sketch .ff-phone .credit-metric b{font-size:clamp(16px,5.1cqw,22px);line-height:1.2;letter-spacing:-.035em;font-weight:680;overflow-wrap:anywhere}
+#ff-sketch .ff-phone .credit-metric b.long{font-size:4cqw}
+#ff-sketch .ff-phone .credit-metric b.compact{font-size:3.32cqw}
+#ff-sketch .ff-phone .credit-meter{height:4px;border-radius:4px;background:#ffffff40;overflow:hidden}
+#ff-sketch .ff-phone .credit-meter>span{display:block;height:100%;border-radius:inherit;background:#fff}
+#ff-sketch .ff-phone .credit-caption{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:12px;font-weight:570;line-height:1.35}
+#ff-sketch .ff-phone .view-account .account-types{grid-template-columns:1fr 1.22fr 1.24fr .84fr}
+#ff-sketch .ff-phone .view-account .account-types button{font-size:clamp(11.5px,3.4cqw,14px);letter-spacing:-.02em}
+#ff-sketch .ff-phone .sheet .textline.credit-amount{grid-template-columns:max(32%,103px) minmax(0,1fr)}
+#ff-sketch .ff-phone .credit-side{display:flex;position:relative;align-items:center;gap:5px;min-height:46px}
+#ff-sketch .ff-phone .credit-side svg{color:var(--brand)}
+#ff-sketch .ff-phone .credit-preview:not(:empty){margin:7px var(--inset) 12px;color:var(--brand);font-size:13px;font-weight:600}
+@container(max-width:350px){
+ #ff-sketch .ff-phone .plastic.credit-face{padding-inline:12px}
+ #ff-sketch .ff-phone .sheet .textline.credit-amount{grid-template-columns:92px minmax(0,1fr)}
+}
 #ff-sketch .ff-phone .account-toggle+.forthcoming{margin-top:6px}
 #ff-sketch .ff-phone .sheet .extra:has(.shops) .recent-tags{height:36px}
 #ff-sketch .ff-phone .sheet .extra:has(.shops) .recent-tags:empty{height:5px}

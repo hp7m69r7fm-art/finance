@@ -279,6 +279,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #ff-sketch .ff-phone .bank{height:184px}
 #ff-sketch .ff-phone .walletop{min-width:0;width:100%}
 #ff-sketch .ff-phone .walletop:active{opacity:.78}
+#ff-sketch .ff-phone .walletop{
+ position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
+}
+#ff-sketch .ff-phone .walletop *{-webkit-user-drag:none;-webkit-touch-callout:none}
+#ff-sketch .ff-phone .reorder-hint{margin:12px 3px 0}
+#ff-sketch .ff-phone .duo.sorting+.account-toggle{color:var(--mut);font-weight:500;pointer-events:none}
+#ff-sketch .ff-phone .duo.sorting .walletop{opacity:1;cursor:grabbing}
+#ff-sketch .ff-phone .duo.sorting .walletop:not(.lifted) .plastic{transition:transform .19s cubic-bezier(.2,.8,.2,1)}
+#ff-sketch .ff-phone .walletop.card-slot:before{
+ content:'';position:absolute;inset:0;border:1.5px dashed var(--brand);border-radius:17px;background:var(--surf)
+}
+#ff-sketch .ff-phone .walletop.lifted{z-index:1}
+#ff-sketch .ff-phone .lifted .plastic{
+ will-change:transform;pointer-events:none;opacity:.94;box-shadow:0 12px 24px #0005,0 0 0 1.5px var(--brand)
+}
 #ff-sketch .ff-phone .duo>.walletop:only-child{grid-column:span 2}
 #ff-sketch .ff-phone .bksber{background:linear-gradient(130deg,#145838,#1b9564 60%,#395f47)}
 #ff-sketch .ff-phone .bkplain{background:linear-gradient(145deg,#3d4658,#1a202e 66%,#242b36)}

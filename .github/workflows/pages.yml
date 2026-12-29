@@ -1,0 +1,42 @@
+name: Finance Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0,12 * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: finance-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Update Bank of Russia rates
+        run: |
+          if ! python3 -B github/rates.py; then
+            echo "::warning::CBR unavailable. Keeping last verified data."
+            if [ "${{ github.event_name }}" = "schedule" ]; then exit 1; fi
+          fi
+      - name: Collect public files
+        run: |
+          mkdir public
+          cd github
+          cp index.html app.js style.css sw.js manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png rates.json ../public/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4

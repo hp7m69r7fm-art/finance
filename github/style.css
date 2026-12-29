@@ -498,15 +498,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #ff-sketch .ff-phone .bank-option svg{width:26px;height:26px;color:#ff342a}
 #ff-sketch .ff-phone .bank-option[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--brand);color:var(--brand)}
 #ff-sketch .ff-phone .account-toggle{
- position:sticky;top:0;z-index:1;min-height:44px;width:100%;background:var(--bg);
+ min-height:44px;width:100%;
  font-size:14px;font-weight:600;color:var(--brand);margin-top:4px
 }
 #ff-sketch .ff-phone .account-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
-#ff-sketch .ff-phone .more-accounts .duo{margin-top:4px}
-#ff-sketch .ff-phone .more-accounts .duo[hidden]{display:none}
-#ff-sketch .ff-phone .more-accounts .walletop{scroll-margin-top:48px}
-#ff-sketch .ff-phone .more-accounts .walletop:last-child:nth-child(odd){grid-column:span 2}
-#ff-sketch .ff-phone .more-accounts+.forthcoming{margin-top:6px}
+#ff-sketch .ff-phone #overview-accounts>.walletop:last-child:nth-child(odd){grid-column:span 2}
+#ff-sketch .ff-phone .account-toggle+.forthcoming{margin-top:6px}
 #ff-sketch .ff-phone .sheet .extra:has(.shops) .recent-tags{height:36px}
 #ff-sketch .ff-phone .sheet .extra:has(.shops) .recent-tags:empty{height:5px}
 #ff-sketch .ff-phone .sheet .extra .shops:empty{display:none}

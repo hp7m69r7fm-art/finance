@@ -286,6 +286,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #ff-sketch .ff-phone .plastic .pair{height:27px}
 #ff-sketch .ff-phone .plastic .balsum{white-space:nowrap}
 #ff-sketch .ff-phone .plastic:has(.bank-name){padding-block:11px}
+#ff-sketch .ff-phone .plastic .digits{text-align:right}
+#ff-sketch .ff-phone .digits .balance-note{display:block;font-size:10.5px;font-weight:560;letter-spacing:0;line-height:1.2;white-space:nowrap}
+#ff-sketch .ff-phone .view-account .balance-switch{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;margin:7px 0;
+ padding:5px var(--inset);background:var(--surf);border-radius:15px;cursor:pointer;
+ font-size:14px;line-height:1.35;letter-spacing:-.018em;font-weight:570;touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none
+}
+#ff-sketch .ff-phone .balance-switch input{
+ appearance:none;-webkit-appearance:none;flex:none;position:relative;cursor:pointer;
+ width:48px;height:29px;margin:0;padding:0;border:none;border-radius:18px;
+ background:#595962;transition:background-color .18s ease
+}
+#ff-sketch .ff-phone[data-mode=day] .balance-switch input{background:#a2a2af}
+#ff-sketch .ff-phone .view-account .balance-switch input:checked{background:var(--plus)}
+#ff-sketch .ff-phone .balance-switch input:before{
+ content:'';position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;
+ background:white;box-shadow:0 1px 3px #0003;transition:transform .18s ease
+}
+#ff-sketch .ff-phone .balance-switch input:checked:before{transform:translateX(19px)}
+#ff-sketch .ff-phone .view-account .balance-switch input:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#ff-sketch .ff-phone .balance-switch input:before{transition:none}}
 #ff-sketch .ff-phone .view-account .secondary.danger{background:transparent;color:#fb7d80}
 #ff-sketch .ff-phone[data-mode=day] .view-account .danger{color:#ba303c}
 #ff-sketch .ff-phone .view-account .info{min-height:46px;font-size:14px;padding:0 var(--inset)}
